@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Billing Sai</title>
+  <meta name="application-name" content="Billing Sai" />
+  <meta name="apple-mobile-web-app-title" content="Billing Sai" />
+  <meta name="theme-color" content="#1a2332" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <h1>Billing Sai</h1>
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="pos" role="tab" aria-selected="true">Order</button>
+      <button type="button" class="tab" data-tab="admin" role="tab" aria-selected="false">Manage menu</button>
+      <button type="button" class="tab" data-tab="report" role="tab" aria-selected="false">Monthly report</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="panel-pos" class="panel active no-print" data-panel="pos">
+      <div class="layout-pos">
+        <div class="menu-column">
+          <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+        </div>
+        <aside class="cart-column">
+          <h2>Cart</h2>
+          <ul id="cart-lines" class="cart-lines"></ul>
+          <p id="cart-empty" class="empty-hint">Tap a dish to add it.</p>
+          <div class="totals">
+            <div class="row grand total-row"><span>Total</span><span id="grand-total">₹0.00</span></div>
+          </div>
+          <div class="cart-actions">
+            <button type="button" id="btn-clear-cart" class="btn secondary">Clear cart</button>
+            <button type="button" id="btn-print" class="btn secondary" disabled>Print bill</button>
+            <button type="button" id="btn-pay" class="btn primary" disabled>Pay now</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="panel-admin" class="panel no-print" data-panel="admin" hidden>
+      <h2>Manage menu</h2>
+      <p class="help">Image: relative path (e.g. <code>images/idly.jpg</code>) or a full URL.</p>
+      <form id="menu-form" class="menu-form">
+        <input type="hidden" id="edit-id" />
+        <label>Name <input type="text" id="field-name" required /></label>
+        <label>Price (₹) <input type="number" id="field-price" min="0" step="0.01" required /></label>
+        <label>Image URL or path <input type="text" id="field-image" placeholder="images/idly.jpg" /></label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="btn-save-item">Add item</button>
+          <button type="button" class="btn secondary hidden" id="btn-cancel-edit">Cancel edit</button>
+        </div>
+      </form>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Image</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="admin-menu-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-report" class="panel no-print" data-panel="report" hidden>
+      <h2>Monthly sales</h2>
+      <div class="report-controls">
+        <label>Month
+          <select id="report-month"></select>
+        </label>
+        <label>Year
+          <select id="report-year"></select>
+        </label>
+      </div>
+      <p class="report-summary">Total for period: <strong id="report-total">₹0.00</strong> · <span id="report-count">0</span> orders</p>
+      <div class="table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Orders</th>
+              <th>Day total</th>
+            </tr>
+          </thead>
+          <tbody id="report-daily-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pay modal -->
+  <div id="pay-modal" class="modal no-print" hidden aria-modal="true" role="dialog" aria-labelledby="pay-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <h2 id="pay-title">Pay with UPI</h2>
+      <p class="pay-amount">Amount: <strong id="pay-total-display">₹0.00</strong></p>
+      <div id="qrcode" class="qrcode-wrap"></div>
+      <p class="pay-hint">Customer scans to pay. When payment is received, record the sale.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn secondary" data-close-modal>Close</button>
+        <button type="button" class="btn primary" id="btn-record-sale">Record sale</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable bill (screen: hidden; print: visible) -->
+  <div id="bill-print" class="bill-print" aria-hidden="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="app.js"></script>
+</body>
+</html>

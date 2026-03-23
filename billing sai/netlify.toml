@@ -1,0 +1,11 @@
+# Drag this folder into https://app.netlify.com/drop
+# or connect the repo → Site settings → Build: leave empty, Publish directory: .
+
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"

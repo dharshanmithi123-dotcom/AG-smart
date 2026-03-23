@@ -1,0 +1,6 @@
+Add one image file per menu item (JPG/PNG/WebP) and set each item’s image path in Manage menu — e.g. idly.jpg referenced as images/idly.jpg — or use a full image URL in CRUD.
+
+Suggested filenames for the seeded menu (optional):
+idly.jpg, masala-dosa.jpg, plain-dosa.jpg, vada.jpg, pongal.jpg, uttapam.jpg, poori.jpg, chapati.jpg, parotta.jpg, veg-meals.jpg, sevai.jpg, half-boil.jpg, coffee.jpg, tea.jpg
+
+If a file is missing, the app shows a placeholder image in the grid.
